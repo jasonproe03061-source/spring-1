@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>琴鋼線扭簧力量預估計算器</title>
+    <style>
+        /* CSS 基本樣式 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .input-group label {
+            flex: 2;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        .input-group input {
+            flex: 3;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            border: 1px solid #007bff;
+            border-radius: 4px;
+            background-color: #e9f5ff;
+            font-size: 1.2em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>扭簧力量計算</h1>
+
+    <div class="input-group">
+        <label for="E">E (線材剛性 kg/mm²):</label>
+        <input type="number" id="E" value="21000" step="1" required>
+    </div>
+    <div class="input-group">
+        <label for="d">d (材料線徑 mm):</label>
+        <input type="number" id="d" value="1" step="0.01" required>
+    </div>
+    <div class="input-group">
+        <label for="Da">Da (中心徑 mm):</label>
+        <input type="number" id="Da" value="5" step="0.1" required>
+    </div>
+    <div class="input-group">
+        <label for="Na">Na (有效圈數):</label>
+        <input type="number" id="Na" value="8" step="1" required>
+    </div>
+
+    <button onclick="calculateMoment()">計算力矩 (M)</button>
+
+    <div id="result">
+        點擊計算按鈕以獲得結果。
+    </div>
+</div>
+
+<script>
+    // JavaScript 計算邏輯
+    
+    // 核心計算函式 (將 Python 邏輯轉換為 JavaScript)
+    function calculateMomentLogic(E, d, Da, Na) {
+        // 公式: M = (PI * E * d^4) / (64 * 180 * Na * Da)
+        // 使用 Math.PI 取得 π
+        const PI = Math.PI;
+        
+        // 分子 (Numerator)
+        const numerator = PI * E * Math.pow(d, 4);
+        
+        // 分母 (Denominator)
+        const denominator = 64 * 180 * Na * Da;
+        
+        // 計算結果 M
+        const M = numerator / denominator;
+        
+        return M;
+    }
+
+    // 處理介面輸入和輸出的函式
+    function calculateMoment() {
+        // 1. 獲取輸入值並轉換為浮點數
+        const E = parseFloat(document.getElementById('E').value);
+        const d = parseFloat(document.getElementById('d').value);
+        const Da = parseFloat(document.getElementById('Da').value);
+        const Na = parseFloat(document.getElementById('Na').value);
+        
+        const resultDiv = document.getElementById('result');
+
+        // 2. 檢查輸入是否有效
+        if (isNaN(E) || isNaN(d) || isNaN(Da) || isNaN(Na) || d <= 0 || Da <= 0 || Na <= 0) {
+            resultDiv.innerHTML = "<strong>錯誤：</strong>請輸入所有有效的正數參數。";
+            return;
+        }
+
+        // 3. 執行計算
+        const moment = calculateMomentLogic(E, d, Da, Na);
+
+        // 4. 顯示結果
+        resultDiv.innerHTML = `
+            <strong>計算完成！</strong><br>
+            預估力矩 M ≈ ${moment.toFixed(4)} kg·mm
+        `;
+    }
+</script>
+
+</body>
+</html>
